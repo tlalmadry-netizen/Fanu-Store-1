@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fanu Store | فانو ستور</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        fanu: {
+                            bg: '#0f0d0b',
+                            surface: '#181512',
+                            card: '#211c18',
+                            border: '#362e27',
+                            accent: '#a8937f',
+                            darkAccent: '#8b7765',
+                            light: '#d6c7b7',
+                            cream: '#f2ebe3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0f0d0b;
+            color: #f2ebe3;
+            overflow-x: hidden;
+        }
+        /* Abstract warm taupe silk-like swirling gradient matching Fanu Store identity */
+        .fanu-silk-bg {
+            background:
+                radial-gradient(ellipse 80% 60% at 15% 20%, rgba(214, 199, 183, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 80% at 85% 80%, rgba(139, 119, 101, 0.35) 0%, transparent 65%),
+                radial-gradient(circle at 50% 50%, rgba(168, 147, 127, 0.18) 0%, rgba(24, 21, 18, 0.96) 75%),
+                linear-gradient(135deg, #2a231d 0%, #14110e 50%, #241e19 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .fanu-silk-bg::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(from 120deg at 50% 50%, transparent 0deg, rgba(242, 235, 227, 0.08) 60deg, transparent 140deg, rgba(168, 147, 127, 0.12) 220deg, transparent 320deg);
+            animation: silkRotate 22s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes silkRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #14110e; }
+        ::-webkit-scrollbar-thumb { background: #3d342b; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b7765; }
+        /* Glass effect */
+        .glass-panel {
+            background: rgba(24, 21, 18, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(168, 147, 127, 0.18);
+        }
+        .toast-enter {
+            animation: slideUp 0.3s ease forwards;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-fanu-accent selection:text-fanu-bg">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-l from-fanu-darkAccent via-fanu-accent to-fanu-darkAccent text-fanu-bg text-xs sm:text-sm font-bold py-2 px-4 text-center">
+        <span>✨ أهلاً بكم في فانو ستور (Fanu Store) — تسليم فوري وآمن لجميع خدمات الديسكورد، الأفلام، والألعاب</span>
+    </div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-fanu-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl fanu-silk-bg border border-fanu-light/30 flex items-center justify-center shadow-lg shadow-black/40 group-hover:scale-105 transition">
+                    <span class="font-black text-2xl text-fanu-cream tracking-tighter">F</span>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xl font-black tracking-wide text-fanu-cream">Fanu <span class="text-fanu-accent">Store</span></span>
+                    <span class="text-[11px] text-fanu-light/70 font-medium">فانو ستور الرقمي</span>
+                </div>
+            </a>
+
+            <!-- Desktop Category Quick Links -->
+            <nav class="hidden md:flex items-center gap-2 bg-fanu-bg/60 p-1.5 rounded-2xl border border-fanu-border">
+                <button onclick="filterCategory('all')" class="nav-cat-btn px-4 py-1.5 rounded-xl text-sm font-bold transition bg-fanu-accent text-fanu-bg" data-cat="all">الكل</button>
+                <button onclick="filterCategory('discord')" class="nav-cat-btn px-4 py-1.5 rounded-xl text-sm font-bold transition text-fanu-light hover:text-fanu-cream" data-cat="discord">قسم ديسكورد</button>
+                <button onclick="filterCategory('movies')" class="nav-cat-btn px-4 py-1.5 rounded-xl text-sm font-bold transition text-fanu-light hover:text-fanu-cream" data-cat="movies">قسم أفلام</button>
+                <button onclick="filterCategory('games')" class="nav-cat-btn px-4 py-1.5 rounded-xl text-sm font-bold transition text-fanu-light hover:text-fanu-cream" data-cat="games">قسم الألعاب</button>
+                <a href="#tickets" class="px-4 py-1.5 rounded-xl text-sm font-bold transition text-fanu-light hover:text-fanu-cream">التذاكر</a>
+            </nav>
+
+            <!-- Actions: Cart Button Only (Admin panel is completely hidden and triggered via keyboard '*') -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span id="adminAlertDot" class="hidden w-2 h-2 rounded-full bg-red-500 animate-pulse" aria-hidden="true"></span>
+                <!-- Customer Auth Button -->
+                <button id="customerAuthBtn" onclick="openCustomerAuthModal()" class="flex items-center gap-2 bg-fanu-card hover:bg-fanu-border border border-fanu-border text-fanu-cream font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm transition">
+                    <i data-lucide="user" class="w-4 h-4 text-fanu-accent"></i>
+                    <span id="customerAuthLabel" class="hidden sm:inline">تسجيل الدخول</span>
+                </button>
+                <!-- Cart Button -->
+                <button onclick="toggleCartDrawer(true)" class="flex items-center gap-2.5 bg-gradient-to-l from-fanu-accent to-fanu-darkAccent hover:brightness-110 text-fanu-bg font-extrabold px-4 py-2.5 rounded-2xl shadow-lg shadow-black/30 transition active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline text-sm">السلة</span>
+                    <span id="cartCountBadge" class="bg-fanu-bg text-fanu-cream text-xs font-black min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1">
+        <!-- Hero Banner -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+            <div class="fanu-silk-bg rounded-3xl border border-fanu-light/20 p-6 sm:p-10 lg:p-14 shadow-2xl shadow-black/50 relative">
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="text-center lg:text-right max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fanu-bg/60 border border-fanu-light/25 text-fanu-light text-xs font-bold mb-5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            متاح الآن • تنفيذ سريع وضمان ذهبي
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-black text-fanu-cream leading-tight mb-4">
+                            متجر <span class="text-transparent bg-clip-text bg-gradient-to-l from-fanu-cream via-fanu-light to-fanu-accent">Fanu Store</span>
+                        </h1>
+                        <p class="text-fanu-light/85 text-base sm:text-lg leading-relaxed mb-7">
+                            وجهتك الأولى والأكثر موثوقية لاشتراكات الديسكورد والنيترو، باقات الأفلام والمنصات، وشحن الألعاب بأفضل الأسعار وتصميم راقٍ يناسب ذوقك.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                            <a href="#products-section" onclick="filterCategory('discord')" class="px-6 py-3 rounded-2xl bg-fanu-cream text-fanu-bg font-extrabold text-sm sm:text-base hover:bg-fanu-light transition shadow-lg">
+                                تصفح قسم ديسكورد
+                            </a>
+                            <a href="#products-section" onclick="filterCategory('movies')" class="px-5 py-3 rounded-2xl bg-fanu-bg/70 text-fanu-cream border border-fanu-light/30 font-bold text-sm sm:text-base hover:bg-fanu-card transition">
+                                قسم أفلام
+                            </a>
+                            <a href="#products-section" onclick="filterCategory('games')" class="px-5 py-3 rounded-2xl bg-fanu-bg/70 text-fanu-cream border border-fanu-light/30 font-bold text-sm sm:text-base hover:bg-fanu-card transition">
+                                قسم الألعاب
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Brand Identity Card -->
+                    <div class="w-full max-w-sm bg-fanu-bg/55 backdrop-blur-md border border-fanu-light/25 rounded-3xl p-6 text-center shadow-2xl">
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full fanu-silk-bg border-2 border-fanu-light/40 flex items-center justify-center shadow-inner">
+                            <span class="font-black text-4xl text-fanu-cream tracking-tighter">Fanu</span>
+                        </div>
+                        <h3 class="text-xl font-black text-fanu-cream tracking-widest uppercase">STORE</h3>
+                        <p class="text-xs text-fanu-light/75 mt-1 mb-5">دفع آمن عبر بنك البلاد &amp; STC Bank</p>
+                        <div class="grid grid-cols-2 gap-2.5 text-center">
+                            <div class="bg-fanu-card/80 rounded-2xl p-2.5 border border-fanu-border">
+                                <div class="text-fanu-accent font-black text-lg">24/7</div>
+                                <div class="text-[10px] text-fanu-light/70">دعم وتذاكر</div>
+                            </div>
+                            <div class="bg-fanu-card/80 rounded-2xl p-2.5 border border-fanu-border">
+                                <div class="text-fanu-accent font-black text-lg">100%</div>
+                                <div class="text-[10px] text-fanu-light/70">ضمان كامل</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Tabs + Search -->
+        <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-fanu-cream flex items-center gap-3">
+                        <span class="w-2.5 h-8 rounded-full bg-gradient-to-b from-fanu-light to-fanu-darkAccent inline-block"></span>
+                        الأقسام والمنتجات
+                    </h2>
+                    <p class="text-sm text-fanu-light/65 mt-1">اختر القسم المناسب لك وأضف منتجاتك إلى السلة</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="search" class="w-4 h-4 text-fanu-accent absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="renderProducts()" placeholder="ابحث عن منتج..." class="w-full bg-fanu-surface border border-fanu-border focus:border-fanu-accent rounded-2xl pr-10 pl-4 py-2.5 text-sm text-fanu-cream placeholder:text-fanu-light/40 outline-none transition">
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-6">
+                <button onclick="filterCategory('all')" class="cat-pill shrink-0 px-5 py-2.5 rounded-2xl text-sm font-bold transition flex items-center gap-2 bg-fanu-accent text-fanu-bg" data-cat="all">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    جميع الأقسام
+                </button>
+                <button onclick="filterCategory('discord')" class="cat-pill shrink-0 px-5 py-2.5 rounded-2xl text-sm font-bold transition flex items-center gap-2 bg-fanu-surface text-fanu-light border border-fanu-border hover:border-fanu-accent/60" data-cat="discord">
+                    <i data-lucide="message-square-code" class="w-4 h-4"></i>
+                    قسم ديسكورد
+                </button>
+                <button onclick="filterCategory('movies')" class="cat-pill shrink-0 px-5 py-2.5 rounded-2xl text-sm font-bold transition flex items-center gap-2 bg-fanu-surface text-fanu-light border border-fanu-border hover:border-fanu-accent/60" data-cat="movies">
+                    <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                    قسم أفلام
+                </button>
+                <button onclick="filterCategory('games')" class="cat-pill shrink-0 px-5 py-2.5 rounded-2xl text-sm font-bold transition flex items-center gap-2 bg-fanu-surface text-fanu-light border border-fanu-border hover:border-fanu-accent/60" data-cat="games">
+                    <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                    قسم الألعاب
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </section>
+
+        <!-- Nitro Highlight Card -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="fanu-silk-bg rounded-3xl border border-fanu-light/20 p-6 sm:p-8 shadow-xl">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-fanu-light bg-fanu-bg/60 px-3 py-1 rounded-full border border-fanu-light/20">العرض المميز</span>
+                        <h3 class="text-2xl font-black text-fanu-cream mt-2">مقارنة باقات نيترو قيمنق</h3>
+                    </div>
+                    <span class="text-fanu-cream/80 font-black tracking-widest text-lg">Fanu STORE</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-fanu-surface/80 backdrop-blur border border-fanu-light/25 rounded-3xl p-6 text-center hover:border-fanu-light/50 transition">
+                        <h4 class="text-xl font-black text-fanu-cream mb-4">نيترو قيمنق شهر</h4>
+                        <div class="bg-fanu-light text-fanu-bg rounded-2xl p-5 font-bold space-y-2.5 text-sm sm:text-base shadow-inner">
+                            <div>✓ رفع حجم الابلود</div>
+                            <div>✓ ستريم عالي الجودة</div>
+                            <div>✓ تعديل يشمل البروفايل</div>
+                            <div>✓ بوستين لأي سيرفر</div>
+                        </div>
+                        <button onclick="quickAddByName('نيترو قيمنق شهر')" class="mt-5 w-full py-3 rounded-2xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-extrabold transition">أضف للسلة</button>
+                    </div>
+                    <div class="bg-fanu-surface/80 backdrop-blur border border-fanu-accent/60 rounded-3xl p-6 text-center relative hover:border-fanu-cream transition">
+                        <span class="absolute -top-3 left-6 bg-fanu-cream text-fanu-bg text-xs font-black px-3 py-1 rounded-full shadow">الأكثر توفيراً 🔥</span>
+                        <h4 class="text-xl font-black text-fanu-cream mb-4">نيترو قيمنق سنة</h4>
+                        <div class="bg-fanu-light text-fanu-bg rounded-2xl p-5 font-bold space-y-2.5 text-sm sm:text-base shadow-inner">
+                            <div>✓ رفع حجم الابلود</div>
+                            <div>✓ ستريم عالي الجودة</div>
+                            <div>✓ تعديل يشمل البروفايل</div>
+                            <div>✓ بوستين لأي سيرفر</div>
+                        </div>
+                        <button onclick="quickAddByName('نيترو قيمنق سنة')" class="mt-5 w-full py-3 rounded-2xl bg-fanu-cream hover:bg-fanu-light text-fanu-bg font-extrabold transition">أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Ticket Section -->
+        <section id="tickets" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="fanu-silk-bg rounded-3xl border border-fanu-light/25 p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 text-center lg:text-right">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-fanu-bg bg-fanu-light px-3.5 py-1 rounded-full mb-4">
+                            <i data-lucide="ticket" class="w-4 h-4"></i>
+                            الدعم الفني السريع
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-black text-fanu-cream mb-3">افتح تذكرتك الآن</h2>
+                        <p class="text-fanu-light/85 text-sm sm:text-base mb-6">
+                            للطلب والاستفسار قم باختيار نوع تذكرتك أدناه وسيتم التواصل معك وتنفيذ طلبك في أسرع وقت.
+                        </p>
+                        <div class="inline-block border border-fanu-light/40 bg-fanu-bg/50 rounded-full px-6 py-2 text-sm font-bold text-fanu-cream mb-6">
+                            يرجى اختيار نوع تذكرتك
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                            <button onclick="openTicketModal('شراء')" class="px-7 py-3 rounded-full bg-fanu-light hover:bg-fanu-cream text-fanu-bg font-black text-sm sm:text-base shadow-lg transition active:scale-95">شراء</button>
+                            <button onclick="openTicketModal('استفسار')" class="px-7 py-3 rounded-full bg-fanu-light hover:bg-fanu-cream text-fanu-bg font-black text-sm sm:text-base shadow-lg transition active:scale-95">استفسار</button>
+                            <button onclick="openTicketModal('تنفيذ منتج')" class="px-7 py-3 rounded-full bg-fanu-light hover:bg-fanu-cream text-fanu-bg font-black text-sm sm:text-base shadow-lg transition active:scale-95">تنفيذ منتج</button>
+                        </div>
+                        <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm font-bold">
+                            <a href="https://wa.me/966502956564" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                واتساب: <span dir="ltr">0502956564</span>
+                            </a>
+                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/35">
+                                <i data-lucide="message-square-code" class="w-4 h-4"></i>
+                                متوفر دعم ديسكورد
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-fanu-border bg-fanu-surface/80 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <div class="font-black text-lg text-fanu-cream">Fanu <span class="text-fanu-accent">Store</span></div>
+                <p class="text-xs text-fanu-light/60 mt-1">جميع الحقوق محفوظة © 2026 فانو ستور — طلال منيف السبهان</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-fanu-light/70">
+                <a href="https://wa.me/966502956564" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-300 border border-emerald-500/30 transition font-bold">
+                    واتساب: <span dir="ltr">0502956564</span>
+                </a>
+                <span class="px-3 py-1.5 rounded-xl bg-fanu-card border border-fanu-border">بنك البلاد</span>
+                <span class="px-3 py-1.5 rounded-xl bg-fanu-card border border-fanu-border">STC Bank</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== CART DRAWER ======================== -->
+    <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-fanu-surface border-r border-fanu-border z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="p-5 border-b border-fanu-border flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-fanu-accent"></i>
+                <h3 class="text-lg font-black text-fanu-cream">سلة المشتريات</h3>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-fanu-card text-fanu-light hover:text-fanu-cream transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        <div class="p-5 border-t border-fanu-border bg-fanu-bg/70 space-y-4">
+            <div class="flex items-center justify-between text-base">
+                <span class="text-fanu-light/80 font-bold">الإجمالي:</span>
+                <span id="cartTotalDisplay" class="text-2xl font-black text-fanu-cream">0 ر.س</span>
+            </div>
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-fanu-accent to-fanu-darkAccent hover:brightness-110 text-fanu-bg font-black text-base transition shadow-lg">
+                إتمام الطلب والدفع
+            </button>
+        </div>
+    </aside>
+
+    <!-- ======================== CHECKOUT MODAL ======================== -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-fanu-surface border border-fanu-border rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-fanu-surface/95 backdrop-blur p-5 border-b border-fanu-border flex items-center justify-between z-10">
+                <div>
+                    <h3 class="text-xl font-black text-fanu-cream">إتمام الدفع والتحويل البنكي</h3>
+                    <p class="text-xs text-fanu-light/70 mt-0.5">اختر طريقة الدفع المناسبة وحوّل المبلغ ثم أكّد الطلب</p>
+                </div>
+                <button onclick="closeModal('checkoutModal')" class="p-2 rounded-xl bg-fanu-card text-fanu-light hover:text-fanu-cream">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-fanu-card border border-fanu-accent/30 rounded-2xl p-4 flex items-center justify-between">
+                    <span class="font-bold text-fanu-light">المبلغ المطلوب تحويله:</span>
+                    <span id="checkoutTotalAmount" class="text-2xl font-black text-fanu-cream">0 ر.س</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="selectPaymentMethod('albilad')" id="payBtnAlbilad" class="p-4 rounded-2xl border-2 border-fanu-accent bg-fanu-accent/15 text-right transition">
+                        <div class="font-black text-fanu-cream text-base">بنك البلاد</div>
+                        <div class="text-xs text-fanu-light/70">تحويل بنكي مباشر</div>
+                    </button>
+                    <button type="button" onclick="selectPaymentMethod('stc')" id="payBtnStc" class="p-4 rounded-2xl border-2 border-fanu-border bg-fanu-card text-right transition">
+                        <div class="font-black text-fanu-cream text-base">STC Pay / بنك STC</div>
+                        <div class="text-xs text-fanu-light/70">تحويل فوري</div>
+                    </button>
+                </div>
+
+                <div id="bankDetailsAlbilad" class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 space-y-3">
+                    <h4 class="font-black text-fanu-accent text-sm mb-2">بيانات التحويل — بنك البلاد</h4>
+                    <div class="flex items-center justify-between bg-fanu-card rounded-xl p-3 border border-fanu-border">
+                        <div>
+                            <div class="text-[11px] text-fanu-light/60">رقم الحساب</div>
+                            <div class="font-mono font-bold text-fanu-cream text-sm sm:text-base" dir="ltr">900148726270007</div>
+                        </div>
+                        <button onclick="copyText('900148726270007')" class="px-3 py-1.5 rounded-lg bg-fanu-accent/20 hover:bg-fanu-accent text-fanu-cream hover:text-fanu-bg text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between bg-fanu-card rounded-xl p-3 border border-fanu-border gap-2">
+                        <div class="min-w-0">
+                            <div class="text-[11px] text-fanu-light/60">رقم الآيبان (IBAN)</div>
+                            <div class="font-mono font-bold text-fanu-cream text-xs sm:text-sm truncate" dir="ltr">SA2515000900148726270007</div>
+                        </div>
+                        <button onclick="copyText('SA2515000900148726270007')" class="shrink-0 px-3 py-1.5 rounded-lg bg-fanu-accent/20 hover:bg-fanu-accent text-fanu-cream hover:text-fanu-bg text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between bg-fanu-card rounded-xl p-3 border border-fanu-border">
+                        <div>
+                            <div class="text-[11px] text-fanu-light/60">رمز السويفت (SWIFT)</div>
+                            <div class="font-mono font-bold text-fanu-cream text-sm sm:text-base" dir="ltr">ALBISARIXXX</div>
+                        </div>
+                        <button onclick="copyText('ALBISARIXXX')" class="px-3 py-1.5 rounded-lg bg-fanu-accent/20 hover:bg-fanu-accent text-fanu-cream hover:text-fanu-bg text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                        </button>
+                    </div>
+                </div>
+
+                <div id="bankDetailsStc" class="hidden bg-fanu-bg border border-fanu-border rounded-2xl p-4 space-y-3">
+                    <h4 class="font-black text-fanu-accent text-sm mb-2">بيانات التحويل — STC Pay / بنك STC</h4>
+                    <div class="bg-fanu-card rounded-xl p-3 border border-fanu-border">
+                        <div class="text-[11px] text-fanu-light/60">صاحب الحساب</div>
+                        <div class="font-bold text-fanu-cream text-sm sm:text-base">طلال منيف بن ممدوح السبهان</div>
+                    </div>
+                    <div class="flex items-center justify-between bg-fanu-card rounded-xl p-3 border border-fanu-border">
+                        <div>
+                            <div class="text-[11px] text-fanu-light/60">رقم الحساب</div>
+                            <div class="font-mono font-bold text-fanu-cream text-sm sm:text-base" dir="ltr">1351 3271 26</div>
+                        </div>
+                        <button onclick="copyText('1351327126')" class="px-3 py-1.5 rounded-lg bg-fanu-accent/20 hover:bg-fanu-accent text-fanu-cream hover:text-fanu-bg text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between bg-fanu-card rounded-xl p-3 border border-fanu-border gap-2">
+                        <div class="min-w-0">
+                            <div class="text-[11px] text-fanu-light/60">رقم الآيبان (IBAN)</div>
+                            <div class="font-mono font-bold text-fanu-cream text-xs sm:text-sm truncate" dir="ltr">SA69 7800 0000 0013 5132 7126</div>
+                        </div>
+                        <button onclick="copyText('SA6978000000001351327126')" class="shrink-0 px-3 py-1.5 rounded-lg bg-fanu-accent/20 hover:bg-fanu-accent text-fanu-cream hover:text-fanu-bg text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                        </button>
+                    </div>
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-bold text-fanu-light mb-1.5">رقم الهاتف للتسليم والتواصل</label>
+                            <input type="tel" id="customerContact" required placeholder="مثال: 05xxxxxxxx" dir="ltr" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-3 text-sm text-fanu-cream outline-none text-right">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-fanu-light mb-1.5">آخر 4 أرقام من الحساب المحوّل منه *</label>
+                            <input type="text" id="senderLast4" required maxlength="4" pattern="\d{4}" placeholder="مثال: 4821" dir="ltr" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-3 text-sm text-fanu-cream outline-none text-center font-mono tracking-widest">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-fanu-light mb-1.5">اسم المحوّل الكامل (كما يظهر في الإيصال) *</label>
+                        <input type="text" id="senderName" required placeholder="الاسم الثلاثي كما في البنك" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-3 text-sm text-fanu-cream outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-fanu-light mb-1.5">إرفاق صورة إيصال التحويل (إلزامي) *</label>
+                        <div class="flex items-center gap-3">
+                            <input type="file" id="receiptFile" accept="image/*" required onchange="previewReceipt(event)" class="w-full text-xs text-fanu-light file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-fanu-accent file:text-fanu-bg file:font-black file:cursor-pointer bg-fanu-bg border border-fanu-border rounded-2xl p-1.5">
+                            <div id="receiptPreviewBox" class="hidden w-14 h-14 shrink-0 rounded-xl border border-fanu-accent/50 overflow-hidden bg-fanu-card"></div>
+                        </div>
+                    </div>
+                    <div class="bg-fanu-bg border border-fanu-border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs font-bold text-fanu-light">
+                            تأكيد الأمان: اكتب الرقم الظاهر (<span id="checkoutCaptchaCode" class="font-mono text-base font-black text-fanu-accent tracking-widest select-none"></span>)
+                        </div>
+                        <input type="text" id="checkoutCaptchaInput" required maxlength="5" placeholder="أدخل الرمز" dir="ltr" class="w-full sm:w-32 bg-fanu-card border border-fanu-border focus:border-fanu-accent rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none text-center font-mono tracking-widest">
+                    </div>
+                    <label class="flex items-start gap-2.5 text-xs text-fanu-light/85 cursor-pointer select-none bg-fanu-card/60 border border-fanu-border rounded-2xl p-3">
+                        <input type="checkbox" id="paymentAgreeCheck" required class="mt-0.5 accent-fanu-accent w-4 h-4 rounded">
+                        <span>أقر بأنني قمت بتحويل المبلغ كاملاً إلى الحساب الموضح أعلاه، وأن صورة الإيصال المرفقة صحيحة وغير معدّلة.</span>
+                    </label>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-fanu-light to-fanu-accent hover:brightness-105 text-fanu-bg font-black text-base transition shadow-lg">
+                        تأكيد التحويل وإرسال الطلب للمراجعة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== TICKET MODAL ======================== -->
+    <div id="ticketModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-fanu-surface border border-fanu-border rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-fanu-border flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-black text-fanu-cream">فتح تذكرة جديدة</h3>
+                    <span id="ticketTypeBadge" class="inline-block text-xs font-bold bg-fanu-accent text-fanu-bg px-2.5 py-0.5 rounded-full mt-1">شراء</span>
+                </div>
+                <button onclick="closeModal('ticketModal')" class="p-2 rounded-xl bg-fanu-card text-fanu-light hover:text-fanu-cream">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitTicket(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-fanu-light mb-1.5">رقم الهاتف للتواصل</label>
+                    <input type="tel" id="ticketUser" required placeholder="مثال: 05xxxxxxxx" dir="ltr" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-2.5 text-sm text-fanu-cream outline-none text-right">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-fanu-light mb-1.5">تفاصيل الطلب / الاستفسار</label>
+                    <textarea id="ticketDetails" required rows="4" placeholder="اكتب تفاصيل تذكرتك هنا..." class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-2.5 text-sm text-fanu-cream outline-none resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-black transition">إرسال التذكرة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== CUSTOMER LOGIN MODAL ======================== -->
+    <div id="customerAuthModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-fanu-surface border border-fanu-border rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-fanu-border flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-5 h-5 text-fanu-accent"></i>
+                    <h3 class="text-lg font-black text-fanu-cream">تسجيل دخول العميل</h3>
+                </div>
+                <button onclick="closeModal('customerAuthModal')" class="p-2 rounded-xl bg-fanu-card text-fanu-light hover:text-fanu-cream">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="customerAuthBody" class="p-5"></div>
+        </div>
+    </div>
+
+    <!-- ======================== ORDER SUCCESS POPUP ======================== -->
+    <div id="orderSuccessModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-fanu-surface border border-fanu-accent/50 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+            <div>
+                <h3 class="text-2xl font-black text-fanu-cream mb-2">حياك الله!</h3>
+                <p class="text-sm text-fanu-light/85 leading-relaxed">
+                    تم استلام طلبك بنجاح. <strong>افتح تكت وأرسل رقم طلبك مع الإيصال</strong> ليتم تنفيذ طلبك في أسرع وقت.
+                </p>
+            </div>
+            <div class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="text-right">
+                    <div class="text-[11px] text-fanu-light/60">رقم طلبك</div>
+                    <div id="successOrderId" class="font-mono font-black text-fanu-accent text-lg" dir="ltr">ORD-00000</div>
+                </div>
+                <button onclick="copyText(document.getElementById('successOrderId').textContent)" class="px-3.5 py-2 rounded-xl bg-fanu-accent/20 hover:bg-fanu-accent text-fanu-cream hover:text-fanu-bg text-xs font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-4 h-4"></i> نسخ
+                </button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="openTicketFromOrder()" class="flex-1 py-3 rounded-2xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-black text-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="ticket" class="w-4 h-4"></i> افتح تكت الآن
+                </button>
+                <a href="https://wa.me/966502956564" target="_blank" rel="noopener" class="flex-1 py-3 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 font-black text-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> واتساب
+                </a>
+                <button onclick="closeModal('orderSuccessModal')" class="px-4 py-3 rounded-2xl bg-fanu-card hover:bg-fanu-border text-fanu-cream font-bold text-sm transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== SECRET ADMIN LOGIN MODAL (*) ======================== -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-fanu-surface border border-fanu-border rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-fanu-border flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-fanu-accent"></i>
+                    <h3 class="text-lg font-black text-fanu-cream">دخول الإدارة (*)</h3>
+                </div>
+                <button onclick="closeModal('adminLoginModal')" class="p-1.5 rounded-xl bg-fanu-card text-fanu-light hover:text-fanu-cream">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="adminLoginBody" class="p-6"></div>
+        </div>
+    </div>
+
+    <!-- ======================== ADMIN DASHBOARD MODAL ======================== -->
+    <div id="adminDashboardModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-2 sm:p-4">
+        <div class="bg-fanu-surface border border-fanu-accent/40 rounded-3xl w-full max-w-5xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-fanu-border bg-fanu-bg/80 flex items-center justify-between flex-wrap gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-fanu-accent/20 border border-fanu-accent flex items-center justify-center text-fanu-accent">
+                        <i data-lucide="crown" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-fanu-cream">لوحة تحكم الأونر والإدارة</h3>
+                        <p id="loggedAdminRoleText" class="text-xs text-fanu-accent font-bold">Owner • طلال</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-xs font-bold transition">تسجيل خروج</button>
+                    <button onclick="closeModal('adminDashboardModal')" class="p-2 rounded-xl bg-fanu-card text-fanu-light hover:text-fanu-cream">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 px-4 sm:px-5 pt-3 border-b border-fanu-border overflow-x-auto bg-fanu-bg/40">
+                <button onclick="switchAdminTab('alerts')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-sm font-bold border-b-2 border-fanu-accent text-fanu-cream flex items-center gap-1.5" data-tab="alerts">
+                    <i data-lucide="bell-ring" class="w-4 h-4"></i> الإشعارات والباندات
+                    <span id="alertsCountBadge" class="bg-red-500 text-white text-[10px] font-black px-1.5 rounded-full">0</span>
+                </button>
+                <button onclick="switchAdminTab('team')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-fanu-light/70 hover:text-fanu-cream flex items-center gap-1.5" data-tab="team">
+                    <i data-lucide="users" class="w-4 h-4"></i> إدارة الإدارة والأونر
+                </button>
+                <button onclick="switchAdminTab('products')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-fanu-light/70 hover:text-fanu-cream flex items-center gap-1.5" data-tab="products">
+                    <i data-lucide="package" class="w-4 h-4"></i> إدارة المنتجات
+                </button>
+                <button onclick="switchAdminTab('orders')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-fanu-light/70 hover:text-fanu-cream flex items-center gap-1.5" data-tab="orders">
+                    <i data-lucide="receipt" class="w-4 h-4"></i> الطلبات والتذاكر
+                </button>
+            </div>
+
+            <div id="adminTabContent" class="flex-1 overflow-y-auto p-4 sm:p-6"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ======================== JAVASCRIPT APPLICATION ======================== -->
+    <script>
+        const DEFAULT_PRODUCTS = [
+            { id: 'd1', category: 'discord', name: 'نيترو قيمنق شهر', price: 29, badge: 'الأكثر مبيعاً', desc: 'رفع حجم الابلود، ستريم عالي الجودة، تعديل يشمل البروفايل، بوستين لأي سيرفر.' },
+            { id: 'd2', category: 'discord', name: 'نيترو قيمنق سنة', price: 249, badge: 'وفر أكثر', desc: 'جميع مميزات النيترو قيمنق لمدة سنة كاملة + بوستين شهرياً لأي سيرفر.' },
+            { id: 'd3', category: 'discord', name: 'بوستات سيرفر (14 بوست)', price: 45, badge: 'ليفل 3', desc: 'تطوير سيرفرك للفل 3 لمدة شهر مع ضمان كامل طوال المدة.' },
+            { id: 'd4', category: 'discord', name: 'حساب ديسكورد مميز', price: 35, badge: 'تسليم فوري', desc: 'حساب ديسكورد موثق وجاهز للاستخدام مع كامل المعلومات.' },
+            { id: 'm1', category: 'movies', name: 'اشتراك نتفليكس 4K', price: 18, badge: 'Ultra HD', desc: 'مشاهدة بجودة 4K أعلى دقة، ملف خاص وآمن مع ضمان طوال الشهر.' },
+            { id: 'm2', category: 'movies', name: 'اشتراك شاهد VIP', price: 15, badge: 'بدون إعلانات', desc: 'مسلسلات وأفلام حصرية بجودة عالية، يعمل على جميع الأجهزة.' },
+            { id: 'm3', category: 'movies', name: 'اشتراك ديزني بلس', price: 14, badge: 'Disney+', desc: 'استمتع بأعمال ديزني ومارفل وستار وورز بأعلى جودة ممكنة.' },
+            { id: 'm4', category: 'movies', name: 'اشتراك OSN+ شهر', price: 16, badge: 'جديد', desc: 'أحدث الأفلام العالمية والمسلسلات الحصرية مترجمة بالكامل.' },
+            { id: 'g1', category: 'games', name: 'شدات ببجي موبايل', price: 25, badge: 'شحن فوري', desc: 'شحن شدات ببجي بالآيدي الرسمي بأمان وسرعة عالية.' },
+            { id: 'g2', category: 'games', name: 'اشتراك إكس بوكس قيم باس', price: 39, badge: 'Ultimate', desc: 'مكتبة ضخمة من مئات الألعاب على PC و Xbox لمدة شهر.' },
+            { id: 'g3', category: 'games', name: 'بطاقة ستيم / ألعاب PC', price: 50, badge: 'عالمي', desc: 'رصيد محفظة ستيم أو ألعاب PC أصلية بأسعار منافسة.' },
+            { id: 'g4', category: 'games', name: 'فيبوكس فورتنايت', price: 32, badge: 'Fortnite', desc: 'شحن فيبوكس فورتنايت بشكل رسمي وآمن تماماً على حسابك.' }
+        ];
+
+        const DEFAULT_ADMINS = [
+            { id: 'owner-1', name: 'طلال (6na)', role: 'Owner', code: 'owner2026' }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('fanu_products')) || DEFAULT_PRODUCTS;
+        let admins = JSON.parse(localStorage.getItem('fanu_admins')) || DEFAULT_ADMINS;
+        let alerts = JSON.parse(localStorage.getItem('fanu_alerts')) || [];
+        let orders = JSON.parse(localStorage.getItem('fanu_orders')) || [];
+        let tickets = JSON.parse(localStorage.getItem('fanu_tickets')) || [];
+        let cart = JSON.parse(localStorage.getItem('fanu_cart')) || [];
+        let currentCategory = 'all';
+        let selectedPayment = 'albilad';
+        let currentTicketType = 'شراء';
+        let loggedAdmin = null;
+        let activeAdminTab = 'alerts';
+        let currentCustomer = JSON.parse(localStorage.getItem('fanu_customer')) || null;
+        let pendingCheckoutAfterLogin = false;
+        let lastOrderId = '';
+        let currentCaptchaCode = '';
+        let currentReceiptDataUrl = '';
+        let pendingOtpCode = '';
+        let pendingLoginData = null;
+
+        function saveState() {
+            localStorage.setItem('fanu_products', JSON.stringify(products));
+            localStorage.setItem('fanu_admins', JSON.stringify(admins));
+            localStorage.setItem('fanu_alerts', JSON.stringify(alerts));
+            localStorage.setItem('fanu_orders', JSON.stringify(orders));
+            localStorage.setItem('fanu_tickets', JSON.stringify(tickets));
+            localStorage.setItem('fanu_cart', JSON.stringify(cart));
+            updateAlertDot();
+        }
+
+        function getBanUntil() {
+            return parseInt(localStorage.getItem('fanu_admin_ban_until') || '0', 10);
+        }
+
+        function isBanned() {
+            const banUntil = getBanUntil();
+            if (banUntil && Date.now() < banUntil) return true;
+            if (banUntil && Date.now() >= banUntil) {
+                localStorage.removeItem('fanu_admin_ban_until');
+            }
+            return false;
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-red-950/95 border-red-500/60 text-red-100'
+                : 'bg-fanu-card/95 border-fanu-accent text-fanu-cream';
+            el.className = `toast-enter pointer-events-auto border rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl flex items-center gap-2 ${colors}`;
+            el.innerHTML = `<span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s';
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم النسخ بنجاح ✓');
+            } catch (e) {
+                showToast('تعذر النسخ', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function getCategoryMeta(cat) {
+            if (cat === 'discord') return { label: 'ديسكورد', icon: 'message-square-code', color: 'from-indigo-500/20 to-fanu-card' };
+            if (cat === 'movies') return { label: 'أفلام', icon: 'clapperboard', color: 'from-amber-700/25 to-fanu-card' };
+            return { label: 'ألعاب', icon: 'gamepad-2', color: 'from-emerald-700/20 to-fanu-card' };
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                btn.className = isActive
+                    ? 'cat-pill shrink-0 px-5 py-2.5 rounded-2xl text-sm font-bold transition flex items-center gap-2 bg-fanu-accent text-fanu-bg'
+                    : 'cat-pill shrink-0 px-5 py-2.5 rounded-2xl text-sm font-bold transition flex items-center gap-2 bg-fanu-surface text-fanu-light border border-fanu-border hover:border-fanu-accent/60';
+            });
+            document.querySelectorAll('.nav-cat-btn').forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                btn.className = isActive
+                    ? 'nav-cat-btn px-4 py-1.5 rounded-xl text-sm font-bold transition bg-fanu-accent text-fanu-bg'
+                    : 'nav-cat-btn px-4 py-1.5 rounded-xl text-sm font-bold transition text-fanu-light hover:text-fanu-cream';
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchSearch = !query || p.name.toLowerCase().includes(query) || (p.desc || '').toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-fanu-surface rounded-3xl border border-fanu-border text-fanu-light/60 font-bold">لا توجد منتجات مطابقة حالياً</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const meta = getCategoryMeta(p.category);
+                const mediaContent = p.image
+                    ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                       <div class="hidden w-full h-full items-center justify-center"><i data-lucide="${meta.icon}" class="w-12 h-12 text-fanu-light/80"></i></div>`
+                    : `<i data-lucide="${meta.icon}" class="w-12 h-12 text-fanu-light/80 group-hover:scale-110 transition"></i>`;
+                return `
+                <article class="bg-fanu-surface border border-fanu-border hover:border-fanu-accent/60 rounded-3xl p-5 flex flex-col justify-between transition duration-300 hover:-translate-y-1 shadow-lg group">
+                    <div>
+                        <div class="h-36 rounded-2xl bg-gradient-to-br ${meta.color} border border-fanu-light/10 mb-4 flex items-center justify-center relative overflow-hidden">
+                            ${mediaContent}
+                            <span class="absolute top-2.5 right-2.5 text-[11px] font-bold bg-fanu-bg/85 text-fanu-cream px-2.5 py-0.5 rounded-full border border-fanu-border backdrop-blur-sm">${meta.label}</span>
+                            ${p.badge ? `<span class="absolute bottom-2.5 left-2.5 text-[10px] font-black bg-fanu-accent text-fanu-bg px-2.5 py-0.5 rounded-full shadow">${p.badge}</span>` : ''}
+                        </div>
+                        <h3 class="text-lg font-black text-fanu-cream mb-1.5">${p.name}</h3>
+                        <p class="text-xs text-fanu-light/70 leading-relaxed mb-4">${p.desc || ''}</p>
+                    </div>
+                    <div class="pt-3 border-t border-fanu-border flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xl font-black text-fanu-cream">${p.price}</span>
+                            <span class="text-xs text-fanu-accent font-bold">ر.س</span>
+                        </div>
+                        <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-xl bg-fanu-card hover:bg-fanu-accent text-fanu-cream hover:text-fanu-bg border border-fanu-border hover:border-fanu-accent text-xs font-extrabold transition flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> أضف للسلة
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function addToCart(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...p, qty: 1 });
+            saveState();
+            renderCart();
+            showToast(`تمت إضافة "${p.name}" للسلة`);
+        }
+
+        function quickAddByName(name) {
+            const p = products.find(item => item.name.includes(name));
+            if (p) {
+                addToCart(p.id);
+                toggleCartDrawer(true);
+            }
+        }
+
+        function updateCartQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            saveState();
+            renderCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveState();
+            renderCart();
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + (Number(item.price) * item.qty), 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartCountBadge');
+            const totalEl = document.getElementById('cartTotalDisplay');
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            badge.textContent = count;
+            totalEl.textContent = `${getCartTotal()} ر.س`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-fanu-light/50 py-10">
+                    <i data-lucide="shopping-cart" class="w-12 h-12 mb-3 opacity-40"></i>
+                    <p class="font-bold">سلتك فارغة حالياً</p>
+                </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-fanu-card border border-fanu-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <h4 class="font-bold text-sm text-fanu-cream truncate">${item.name}</h4>
+                        <div class="text-xs text-fanu-accent font-bold mt-0.5">${item.price} ر.س</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-fanu-bg border border-fanu-border text-fanu-cream font-bold">-</button>
+                        <span class="text-sm font-black w-5 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-fanu-bg border border-fanu-border text-fanu-cream font-bold">+</button>
+                        <button onclick="removeFromCart('${item.id}')" class="p-1.5 text-red-400 hover:bg-red-500/10 rounded-lg">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('-translate-x-full');
+            }
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('أضف منتجاً واحداً على الأقل للسلة', 'error');
+                return;
+            }
+            if (!currentCustomer) {
+                toggleCartDrawer(false);
+                pendingCheckoutAfterLogin = true;
+                showToast('الرجاء تسجيل الدخول أولاً لإتمام الطلب', 'error');
+                openCustomerAuthModal();
+                return;
+            }
+            toggleCartDrawer(false);
+            document.getElementById('checkoutTotalAmount').textContent = `${getCartTotal()} ر.س`;
+            document.getElementById('customerContact').value = currentCustomer.contact || '';
+            document.getElementById('senderName').value = currentCustomer.name || '';
+            currentReceiptDataUrl = '';
+            document.getElementById('receiptFile').value = '';
+            document.getElementById('receiptPreviewBox').classList.add('hidden');
+            document.getElementById('receiptPreviewBox').innerHTML = '';
+            document.getElementById('senderLast4').value = '';
+            document.getElementById('checkoutCaptchaInput').value = '';
+            document.getElementById('paymentAgreeCheck').checked = false;
+            generateCheckoutCaptcha();
+            selectPaymentMethod('albilad');
+            openModal('checkoutModal');
+        }
+
+        function generateCheckoutCaptcha() {
+            currentCaptchaCode = String(Math.floor(10000 + Math.random() * 90000));
+            const el = document.getElementById('checkoutCaptchaCode');
+            if (el) el.textContent = currentCaptchaCode;
+        }
+
+        function previewReceipt(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                currentReceiptDataUrl = evt.target.result;
+                const box = document.getElementById('receiptPreviewBox');
+                box.innerHTML = `<img src="${currentReceiptDataUrl}" alt="إيصال" class="w-full h-full object-cover">`;
+                box.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPayment = method;
+            const b1 = document.getElementById('payBtnAlbilad');
+            const b2 = document.getElementById('payBtnStc');
+            const d1 = document.getElementById('bankDetailsAlbilad');
+            const d2 = document.getElementById('bankDetailsStc');
+
+            if (method === 'albilad') {
+                b1.className = 'p-4 rounded-2xl border-2 border-fanu-accent bg-fanu-accent/15 text-right transition';
+                b2.className = 'p-4 rounded-2xl border-2 border-fanu-border bg-fanu-card text-right transition';
+                d1.classList.remove('hidden');
+                d2.classList.add('hidden');
+            } else {
+                b2.className = 'p-4 rounded-2xl border-2 border-fanu-accent bg-fanu-accent/15 text-right transition';
+                b1.className = 'p-4 rounded-2xl border-2 border-fanu-border bg-fanu-card text-right transition';
+                d2.classList.remove('hidden');
+                d1.classList.add('hidden');
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const contact = document.getElementById('customerContact').value.trim();
+            const sender = document.getElementById('senderName').value.trim();
+            const last4 = document.getElementById('senderLast4').value.trim();
+            const captchaIn = document.getElementById('checkoutCaptchaInput').value.trim();
+
+            if (!currentReceiptDataUrl) {
+                showToast('يجب إرفاق صورة إيصال التحويل البنكي', 'error');
+                return;
+            }
+            if (captchaIn !== currentCaptchaCode) {
+                showToast('رمز الأمان غير صحيح، يرجى المحاولة مرة أخرى', 'error');
+                generateCheckoutCaptcha();
+                document.getElementById('checkoutCaptchaInput').value = '';
+                return;
+            }
+
+            const newOrder = {
+                id: 'ORD-' + Math.floor(10000 + Math.random() * 90000),
+                contact,
+                email: currentCustomer ? currentCustomer.email : 'غير محدد',
+                sender: sender || 'غير محدد',
+                last4,
+                receipt: currentReceiptDataUrl,
+                method: selectedPayment === 'albilad' ? 'بنك البلاد' : 'STC Bank / STC Pay',
+                total: getCartTotal(),
+                items: cart.map(i => `${i.name} (×${i.qty})`).join('، '),
+                date: new Date().toLocaleString('ar-SA')
+            };
+            orders.unshift(newOrder);
+            cart = [];
+            currentReceiptDataUrl = '';
+            saveState();
+            renderCart();
+            closeModal('checkoutModal');
+            document.getElementById('customerContact').value = '';
+            document.getElementById('senderName').value = '';
+            lastOrderId = newOrder.id;
+            document.getElementById('successOrderId').textContent = newOrder.id;
+            openModal('orderSuccessModal');
+        }
+
+        function updateCustomerAuthUI() {
+            const label = document.getElementById('customerAuthLabel');
+            if (!label) return;
+            label.textContent = currentCustomer ? currentCustomer.name : 'تسجيل الدخول';
+        }
+
+        function openCustomerAuthModal() {
+            const body = document.getElementById('customerAuthBody');
+            if (currentCustomer) {
+                body.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-fanu-accent/20 border border-fanu-accent flex items-center justify-center text-fanu-accent">
+                            <i data-lucide="user-check" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <div class="font-black text-fanu-cream text-lg">${currentCustomer.name}</div>
+                            <div class="text-xs text-fanu-accent font-bold mt-0.5">${currentCustomer.email || ''}</div>
+                            <div class="text-xs text-fanu-light/70 mt-0.5">${currentCustomer.contact}</div>
+                        </div>
+                        <button onclick="logoutCustomer()" class="w-full py-2.5 rounded-2xl bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 font-bold text-sm transition">تسجيل الخروج</button>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <form onsubmit="sendCustomerOtp(event)" class="space-y-4">
+                        <p class="text-xs text-fanu-light/70">أدخل بياناتك وبريدك الإلكتروني الحقيقي، وسيتم إرسال رسالة تحقق (OTP) لتأكيد هويتك قبل الشراء.</p>
+                        <div>
+                            <label class="block text-sm font-bold text-fanu-light mb-1.5">الاسم</label>
+                            <input type="text" id="custLoginName" required placeholder="مثال: فهد" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-2.5 text-sm text-fanu-cream outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-fanu-light mb-1.5">البريد الإلكتروني الحقيقي</label>
+                            <input type="email" id="custLoginEmail" required placeholder="name@example.com" dir="ltr" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-2.5 text-sm text-fanu-cream outline-none text-right">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-fanu-light mb-1.5">رقم الهاتف</label>
+                            <input type="tel" id="custLoginContact" required placeholder="مثال: 05xxxxxxxx" dir="ltr" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-2.5 text-sm text-fanu-cream outline-none text-right">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-black transition">إرسال رمز التحقق</button>
+                    </form>
+                `;
+            }
+            openModal('customerAuthModal');
+        }
+
+        function sendCustomerOtp(e) {
+            e.preventDefault();
+            const name = document.getElementById('custLoginName').value.trim();
+            const email = document.getElementById('custLoginEmail').value.trim();
+            const contact = document.getElementById('custLoginContact').value.trim();
+            pendingLoginData = { name, email, contact };
+            pendingOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+
+            const body = document.getElementById('customerAuthBody');
+            body.innerHTML = `
+                <form onsubmit="verifyCustomerOtp(event)" class="space-y-4">
+                    <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 text-xs text-emerald-200 leading-relaxed">
+                        تم إرسال رسالة تحقق مكونة من 6 أرقام إلى:<br>
+                        <strong class="font-mono text-white" dir="ltr">${email}</strong>
+                    </div>
+                    <div class="bg-fanu-bg border border-fanu-border rounded-xl p-2.5 text-[11px] text-fanu-light/75 text-center">
+                        (معاينة تجريبية: رمز التحقق هو <strong class="font-mono text-fanu-accent tracking-widest">${pendingOtpCode}</strong>)
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-fanu-light mb-1.5">أدخل رمز التحقق (6 أرقام)</label>
+                        <input type="text" id="custOtpInput" required maxlength="6" pattern="\\d{6}" placeholder="••••••" dir="ltr" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-3 text-center text-lg font-mono tracking-[0.4em] text-fanu-cream outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-black transition">تحقق ودخول</button>
+                    <button type="button" onclick="openCustomerAuthModal()" class="w-full py-2 text-xs text-fanu-light/70 hover:text-fanu-cream font-bold">رجوع وتعديل البريد الإلكتروني</button>
+                </form>
+            `;
+            showToast(`تم إرسال رمز التحقق (${pendingOtpCode}) إلى بريدك`);
+        }
+
+        function verifyCustomerOtp(e) {
+            e.preventDefault();
+            const entered = document.getElementById('custOtpInput').value.trim();
+            if (entered !== pendingOtpCode) {
+                showToast('رمز التحقق غير صحيح! حاول مرة أخرى', 'error');
+                return;
+            }
+            currentCustomer = { ...pendingLoginData };
+            localStorage.setItem('fanu_customer', JSON.stringify(currentCustomer));
+            pendingLoginData = null;
+            pendingOtpCode = '';
+            updateCustomerAuthUI();
+            closeModal('customerAuthModal');
+            showToast(`تم توثيق بريدك بنجاح! حياك الله ${currentCustomer.name}`);
+            if (pendingCheckoutAfterLogin) {
+                pendingCheckoutAfterLogin = false;
+                openCheckoutModal();
+            }
+        }
+
+        function logoutCustomer() {
+            currentCustomer = null;
+            localStorage.removeItem('fanu_customer');
+            updateCustomerAuthUI();
+            closeModal('customerAuthModal');
+            showToast('تم تسجيل الخروج');
+        }
+
+        function openTicketFromOrder() {
+            closeModal('orderSuccessModal');
+            openTicketModal('شراء');
+            if (currentCustomer) {
+                document.getElementById('ticketUser').value = currentCustomer.contact;
+            }
+            document.getElementById('ticketDetails').value = `رقم الطلب: ${lastOrderId}\nتم التحويل وسأرفق الإيصال هنا.`;
+        }
+
+        function openTicketModal(type) {
+            currentTicketType = type;
+            document.getElementById('ticketTypeBadge').textContent = type;
+            openModal('ticketModal');
+        }
+
+        function submitTicket(e) {
+            e.preventDefault();
+            const user = document.getElementById('ticketUser').value.trim();
+            const details = document.getElementById('ticketDetails').value.trim();
+            tickets.unshift({
+                id: 'TKT-' + Math.floor(1000 + Math.random() * 9000),
+                type: currentTicketType,
+                user,
+                details,
+                date: new Date().toLocaleString('ar-SA')
+            });
+            saveState();
+            closeModal('ticketModal');
+            document.getElementById('ticketUser').value = '';
+            document.getElementById('ticketDetails').value = '';
+            showToast('تم فتح تذكرتك بنجاح، سيتواصل معك فريق الدعم قريباً.');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea') return;
+            if (e.key === '*') {
+                e.preventDefault();
+                openAdminTrigger();
+            }
+        });
+
+        function updateAlertDot() {
+            const dot = document.getElementById('adminAlertDot');
+            if (!dot) return;
+            if (alerts.length > 0 || isBanned()) {
+                dot.classList.remove('hidden');
+            } else {
+                dot.classList.add('hidden');
+            }
+        }
+
+        function formatRemainingBan() {
+            const diff = Math.max(0, getBanUntil() - Date.now());
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            return `${days} يوم، ${hours} ساعة، ${mins} دقيقة`;
+        }
+
+        function openAdminTrigger() {
+            if (loggedAdmin) {
+                openDashboard();
+                return;
+            }
+            const body = document.getElementById('adminLoginBody');
+            if (isBanned()) {
+                body.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400">
+                            <i data-lucide="ban" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-black text-red-400">تم حظرك لمدة أسبوع!</h4>
+                        <p class="text-sm text-fanu-light/80">تم رصد محاولة دخول خاطئة إلى لوحة الإدارة وإرسال إشعار للأونر.</p>
+                        <div class="bg-fanu-bg border border-red-500/30 rounded-2xl p-3 text-sm font-bold text-fanu-cream">
+                            الوقت المتبقي لفك الباند:<br>
+                            <span class="text-red-400">${formatRemainingBan()}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <p class="text-xs text-fanu-light/70 bg-fanu-bg border border-fanu-border rounded-xl p-3">
+                            ⚠️ تنبيه أمني: أي محاولة دخول بكلمة مرور خاطئة ستؤدي إلى <strong>باند تلقائي لمدة 7 أيام</strong> وإرسال إشعار فوري للأونر.
+                        </p>
+                        <div>
+                            <label class="block text-sm font-bold text-fanu-light mb-1.5">رمز الدخول (الأونر أو المشرف)</label>
+                            <input type="password" id="adminCodeInput" required placeholder="••••••••" class="w-full bg-fanu-bg border border-fanu-border focus:border-fanu-accent rounded-2xl px-4 py-3 text-sm text-fanu-cream outline-none text-center tracking-widest">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-black transition">دخول</button>
+                    </form>
+                `;
+            }
+            openModal('adminLoginModal');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const code = document.getElementById('adminCodeInput').value.trim();
+            const found = admins.find(a => a.code === code);
+            if (found) {
+                loggedAdmin = found;
+                closeModal('adminLoginModal');
+                showToast(`مرحباً بك ${found.name} (${found.role})`);
+                openDashboard();
+            } else {
+                const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+                const banUntil = Date.now() + sevenDaysMs;
+                localStorage.setItem('fanu_admin_ban_until', String(banUntil));
+                alerts.unshift({
+                    id: 'ALT-' + Date.now(),
+                    attemptedCode: code,
+                    time: new Date().toLocaleString('ar-SA'),
+                    status: 'محظور لمدة أسبوع'
+                });
+                saveState();
+                showToast('كلمة مرور خاطئة! تم حظرك لمدة أسبوع.', 'error');
+                openAdminTrigger();
+            }
+        }
+
+        function logoutAdmin() {
+            loggedAdmin = null;
+            closeModal('adminDashboardModal');
+            showToast('تم تسجيل الخروج من لوحة الإدارة');
+        }
+
+        function openDashboard() {
+            document.getElementById('loggedAdminRoleText').textContent = `${loggedAdmin.role} • ${loggedAdmin.name}`;
+            switchAdminTab(activeAdminTab);
+            openModal('adminDashboardModal');
+        }
+
+        function switchAdminTab(tab) {
+            activeAdminTab = tab;
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tab;
+                btn.className = isActive
+                    ? 'admin-tab-btn shrink-0 px-4 py-2.5 text-sm font-bold border-b-2 border-fanu-accent text-fanu-cream flex items-center gap-1.5'
+                    : 'admin-tab-btn shrink-0 px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-fanu-light/70 hover:text-fanu-cream flex items-center gap-1.5';
+            });
+            renderAdminTab();
+        }
+
+        function renderAdminTab() {
+            const container = document.getElementById('adminTabContent');
+            document.getElementById('alertsCountBadge').textContent = alerts.length;
+
+            if (activeAdminTab === 'alerts') {
+                const bannedNow = isBanned();
+                container.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="font-black text-fanu-cream">حالة الباند الحالية</div>
+                                <div class="text-sm ${bannedNow ? 'text-red-400' : 'text-emerald-400'} font-bold mt-0.5">
+                                    ${bannedNow ? `يوجد باند نشط — المتبقي: ${formatRemainingBan()}` : 'لا يوجد باند نشط حالياً'}
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                ${bannedNow ? `<button onclick="liftBan()" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-black transition">فك الباند الآن</button>` : ''}
+                                ${alerts.length > 0 ? `<button onclick="clearAlerts()" class="px-4 py-2 rounded-xl bg-fanu-card hover:bg-fanu-border text-fanu-light text-xs font-bold transition">مسح الإشعارات</button>` : ''}
+                            </div>
+                        </div>
+
+                        <h4 class="font-black text-fanu-cream text-base">سجل إشعارات المحاولات الخاطئة</h4>
+                        ${alerts.length === 0 ? `<div class="text-center py-8 text-fanu-light/50 bg-fanu-bg rounded-2xl border border-fanu-border">لا توجد محاولات خاطئة مسجلة</div>` :
+                        `<div class="space-y-3">
+                            ${alerts.map(a => `
+                                <div class="bg-fanu-bg border border-red-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div>
+                                        <div class="font-bold text-red-400 text-sm">محاولة دخول خاطئة (تم حظره أسبوع)</div>
+                                        <div class="text-xs text-fanu-light/70 mt-1">الرمز المُدخل: <span class="font-mono text-fanu-cream">${a.attemptedCode}</span> • الوقت: ${a.time}</div>
+                                    </div>
+                                    <button onclick="liftBan()" class="shrink-0 px-3 py-1.5 rounded-xl bg-fanu-card border border-fanu-border hover:border-emerald-400 text-emerald-400 text-xs font-bold transition">فك الباند</button>
+                                </div>
+                            `).join('')}
+                        </div>`}
+                    </div>
+                `;
+            } else if (activeAdminTab === 'team') {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <form onsubmit="addAdminMember(event)" class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                            <div>
+                                <label class="block text-xs font-bold text-fanu-light mb-1">اسم المشرف</label>
+                                <input id="newAdminName" required placeholder="مثال: أحمد" class="w-full bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-fanu-light mb-1">الرتبة</label>
+                                <select id="newAdminRole" class="w-full bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none">
+                                    <option value="Admin">Admin</option>
+                                    <option value="Support">Support</option>
+                                    <option value="Owner">Owner</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-fanu-light mb-1">كلمة المرور / الكود</label>
+                                <input id="newAdminCode" required placeholder="مثال: 123456" class="w-full bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none">
+                            </div>
+                            <button type="submit" class="py-2.5 rounded-xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-black text-sm transition">+ إضافة شخص</button>
+                        </form>
+
+                        <div class="space-y-2.5">
+                            ${admins.map(a => `
+                                <div class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="px-2.5 py-1 rounded-lg text-xs font-black ${a.role === 'Owner' ? 'bg-fanu-accent text-fanu-bg' : 'bg-fanu-card text-fanu-light border border-fanu-border'}">${a.role}</span>
+                                        <div>
+                                            <div class="font-bold text-fanu-cream text-sm">${a.name}</div>
+                                            <div class="text-xs text-fanu-light/50 font-mono">الكود: ${a.code}</div>
+                                        </div>
+                                    </div>
+                                    ${a.id !== 'owner-1' ? `<button onclick="removeAdminMember('${a.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold">حذف</button>` : `<span class="text-xs text-fanu-accent font-bold">الأساسي</span>`}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (activeAdminTab === 'products') {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <form onsubmit="addNewProduct(event)" class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 space-y-3">
+                            <div class="font-black text-fanu-cream text-sm mb-1">إضافة منتج جديد مع صورة</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <input id="npName" required placeholder="اسم المنتج" class="bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none">
+                                <input id="npPrice" type="number" required placeholder="السعر (ر.س)" class="bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none">
+                                <select id="npCategory" class="bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none">
+                                    <option value="discord">قسم ديسكورد</option>
+                                    <option value="movies">قسم أفلام</option>
+                                    <option value="games">قسم الألعاب</option>
+                                </select>
+                                <input id="npDesc" placeholder="وصف مختصر" class="bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-sm text-fanu-cream outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center pt-1">
+                                <div class="sm:col-span-5">
+                                    <label class="block text-[11px] font-bold text-fanu-light/70 mb-1">رفع صورة من الجهاز (اختياري)</label>
+                                    <input id="npImageFile" type="file" accept="image/*" onchange="handleNewProductImagePreview(event)" class="w-full text-xs text-fanu-light file:mr-0 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-fanu-accent file:text-fanu-bg file:font-bold file:cursor-pointer bg-fanu-card border border-fanu-border rounded-xl p-1">
+                                </div>
+                                <div class="sm:col-span-4">
+                                    <label class="block text-[11px] font-bold text-fanu-light/70 mb-1">أو رابط صورة مباشر (URL)</label>
+                                    <input id="npImageUrl" oninput="handleNewProductUrlPreview(event)" placeholder="https://example.com/image.png" class="w-full bg-fanu-card border border-fanu-border rounded-xl px-3 py-2 text-xs text-fanu-cream outline-none" dir="ltr">
+                                </div>
+                                <div class="sm:col-span-1 flex justify-center">
+                                    <div id="npImagePreviewBox" class="w-12 h-12 rounded-xl bg-fanu-card border border-fanu-border overflow-hidden flex items-center justify-center text-fanu-light/40">
+                                        <i data-lucide="image" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <button type="submit" class="w-full py-2.5 rounded-xl bg-fanu-accent hover:bg-fanu-light text-fanu-bg font-black text-sm transition">+ إضافة منتج</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${products.map(p => `
+                                <div class="bg-fanu-bg border border-fanu-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-12 h-12 shrink-0 rounded-xl bg-fanu-card border border-fanu-border overflow-hidden flex items-center justify-center">
+                                            ${p.image
+                                                ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">`
+                                                : `<i data-lucide="${getCategoryMeta(p.category).icon}" class="w-5 h-5 text-fanu-light/60"></i>`}
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="font-bold text-fanu-cream text-sm truncate">${p.name}</div>
+                                            <div class="text-xs text-fanu-accent font-bold">${p.price} ر.س • ${getCategoryMeta(p.category).label}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-fanu-card hover:bg-fanu-border border border-fanu-border text-fanu-cream text-xs font-bold transition" title="تغيير الصورة من الجهاز">
+                                            تغيير الصورة
+                                            <input type="file" accept="image/*" class="hidden" onchange="updateProductImageFile(event, '${p.id}')">
+                                        </label>
+                                        <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-bold transition">حذف</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (activeAdminTab === 'orders') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="space-y-3">
+                            <h4 class="font-black text-fanu-cream">الطلبات الواردة (${orders.length})</h4>
+                            ${orders.length === 0 ? `<div class="text-center py-6 bg-fanu-bg rounded-2xl border border-fanu-border text-fanu-light/50 text-sm">لا توجد طلبات بعد</div>` :
+                            orders.map(o => `
+                                <div class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 text-sm space-y-1">
+                                    <div class="flex justify-between font-black text-fanu-cream">
+                                        <span>${o.id}</span>
+                                        <span class="text-fanu-accent">${o.total} ر.س</span>
+                                    </div>
+                                    <div class="text-xs text-fanu-light/80">${o.items}</div>
+                                    <div class="text-xs text-fanu-light/60">التواصل: ${o.contact} • الدفع: ${o.method}</div>
+                                    <div class="text-[11px] text-fanu-light/40">${o.date}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="font-black text-fanu-cream">التذاكر المفتوحة (${tickets.length})</h4>
+                            ${tickets.length === 0 ? `<div class="text-center py-6 bg-fanu-bg rounded-2xl border border-fanu-border text-fanu-light/50 text-sm">لا توجد تذاكر بعد</div>` :
+                            tickets.map(t => `
+                                <div class="bg-fanu-bg border border-fanu-border rounded-2xl p-4 text-sm space-y-1">
+                                    <div class="flex justify-between font-black text-fanu-cream">
+                                        <span>${t.id}</span>
+                                        <span class="text-xs px-2 py-0.5 rounded-full bg-fanu-accent/20 text-fanu-accent">${t.type}</span>
+                                    </div>
+                                    <div class="text-xs text-fanu-light/80">${t.details}</div>
+                                    <div class="text-xs text-fanu-light/60">المستخدم: ${t.user}</div>
+                                    <div class="text-[11px] text-fanu-light/40">${t.date}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function liftBan() {
+            localStorage.removeItem('fanu_admin_ban_until');
+            updateAlertDot();
+            renderAdminTab();
+            showToast('تم فك الباند بنجاح ✓');
+        }
+
+        function clearAlerts() {
+            alerts = [];
+            saveState();
+            renderAdminTab();
+            showToast('تم مسح الإشعارات');
+        }
+
+        function addAdminMember(e) {
+            e.preventDefault();
+            const name = document.getElementById('newAdminName').value.trim();
+            const role = document.getElementById('newAdminRole').value;
+            const code = document.getElementById('newAdminCode').value.trim();
+            admins.push({ id: 'adm-' + Date.now(), name, role, code });
+            saveState();
+            renderAdminTab();
+            showToast(`تمت إضافة "${name}" (${role}) بنجاح`);
+        }
+
+        function removeAdminMember(id) {
+            admins = admins.filter(a => a.id !== id);
+            saveState();
+            renderAdminTab();
+            showToast('تم حذف العضو');
+        }
+
+        let tempNewProductImage = '';
+
+        function handleNewProductImagePreview(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                tempNewProductImage = evt.target.result;
+                document.getElementById('npImageUrl').value = '';
+                const box = document.getElementById('npImagePreviewBox');
+                if (box) box.innerHTML = `<img src="${tempNewProductImage}" class="w-full h-full object-cover">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleNewProductUrlPreview(e) {
+            const url = e.target.value.trim();
+            tempNewProductImage = url;
+            const box = document.getElementById('npImagePreviewBox');
+            if (!box) return;
+            if (url) {
+                box.innerHTML = `<img src="${url}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] text-red-400\\'>خطأ</span>'">`;
+            } else {
+                box.innerHTML = `<i data-lucide="image" class="w-5 h-5"></i>`;
+                lucide.createIcons();
+            }
+        }
+
+        function updateProductImageFile(e, productId) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const p = products.find(item => item.id === productId);
+                if (p) {
+                    p.image = evt.target.result;
+                    saveState();
+                    renderProducts();
+                    renderAdminTab();
+                    showToast(`تم تحديث صورة "${p.name}" بنجاح`);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function addNewProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('npName').value.trim();
+            const price = Number(document.getElementById('npPrice').value);
+            const category = document.getElementById('npCategory').value;
+            const desc = document.getElementById('npDesc').value.trim();
+            const image = tempNewProductImage || (document.getElementById('npImageUrl')?.value || '').trim();
+            products.unshift({ id: 'p-' + Date.now(), name, price, category, desc, image, badge: 'جديد' });
+            tempNewProductImage = '';
+            saveState();
+            renderProducts();
+            renderAdminTab();
+            showToast('تمت إضافة المنتج للمتجر بنجاح');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveState();
+            renderProducts();
+            renderAdminTab();
+            showToast('تم حذف المنتج');
+        }
+
+        window.onload = function() {
+            renderProducts();
+            renderCart();
+            updateAlertDot();
+            updateCustomerAuthUI();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
